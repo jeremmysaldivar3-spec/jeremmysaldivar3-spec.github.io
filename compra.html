@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprar | VELO MX</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header>
+    <h2 class="logo">VELO <span>MX.</span></h2>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="index.html#categorias">Categorías</a>
+        <a href="index.html#productos">Bicicletas</a>
+        <a href="index.html#contacto">Contacto</a>
+    </nav>
+
+    <a href="compra.html" class="boton">Mi compra</a>
+</header>
+
+<main class="pagina-compra">
+
+    <a href="index.html" class="regresar">← Regresar a la tienda</a>
+
+    <div class="compra-contenedor">
+
+        <div class="informacion">
+
+            <span class="subtitulo">TU PRÓXIMA AVENTURA</span>
+
+            <img src="ciudad.jpg" id="imagenProducto" alt="Bicicleta seleccionada">
+
+            <h1 id="nombre">Trevolin City</h1>
+
+            <h2 id="precio">$4,360.50</h2>
+
+            <p>
+                Elige tu modelo favorito y personaliza
+                tu bicicleta para disfrutar cada recorrido.
+            </p>
+
+            <div class="detalle">
+                <span>✓ Calidad y comodidad</span>
+                <span>✓ Diferentes modelos</span>
+                <span>✓ Variedad de colores</span>
+            </div>
+
+        </div>
+
+        <div class="formulario">
+
+            <span class="subtitulo">VELO MX</span>
+            <h2>Completa tu compra</h2>
+            <p class="descripcion">Selecciona las características de tu bicicleta.</p>
+
+            <label for="modelo">Modelo de bicicleta</label>
+
+            <select id="modelo" onchange="calcular()">
+                <option>Trevolin City</option>
+                <option>Sport Mountain</option>
+                <option>Extreme 2.0</option>
+                <option>Wheeler Classic</option>
+                <option>Supersport Elegant</option>
+                <option>Extreme DLE</option>
+            </select>
+
+            <label for="color">Color</label>
+
+            <select id="color">
+                <option>Negro</option>
+                <option>Azul</option>
+                <option>Rojo</option>
+                <option>Blanco</option>
+            </select>
+
+            <label for="tamano">Tamaño</label>
+
+            <select id="tamano">
+                <option>Mediano</option>
+                <option>Chico</option>
+                <option>Grande</option>
+            </select>
+
+            <label for="cantidad">Cantidad</label>
+
+            <input type="number" id="cantidad" value="1" min="1" onchange="calcular()">
+
+            <div class="total">
+                <p>Total de tu compra</p>
+                <h2 id="total">$4,360.50</h2>
+            </div>
+
+            <button class="boton boton-final" onclick="comprar()">
+                Confirmar compra →
+            </button>
+
+            <p class="nota">Revisa los datos de tu pedido antes de continuar.</p>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    <h2>VELO <span>MX.</span></h2>
+    <p>Bicicletas para todos los caminos.</p>
+    <p class="copyright">© 2026 VELO MX</p>
+</footer>
+
+<script>
+
+var precios = {
+    "Trevolin City": 4360.50,
+    "Sport Mountain": 5100,
+    "Extreme 2.0": 7500,
+    "Wheeler Classic": 1300,
+    "Supersport Elegant": 2880,
+    "Extreme DLE": 990.99
+};
+
+var imagenes = {
+    "Trevolin City": "ciudad.jpg",
+    "Sport Mountain": "montaña.jpg",
+    "Extreme 2.0": "extreme.jpg",
+    "Wheeler Classic": "clasi.jpg",
+    "Supersport Elegant": "premi.jpg",
+    "Extreme DLE": "exte2.jpg"
+};
+
+function calcular() {
+
+    var modelo = document.getElementById("modelo").value;
+    var cantidad = Number(document.getElementById("cantidad").value);
+
+    if (cantidad < 1 || isNaN(cantidad)) {
+        cantidad = 1;
+        document.getElementById("cantidad").value = 1;
+    }
+
+    var precio = precios[modelo];
+    var total = precio * cantidad;
+
+    document.getElementById("nombre").innerHTML = modelo;
+
+    document.getElementById("precio").innerHTML =
+        "$" + precio.toLocaleString("es-MX", {minimumFractionDigits: 2});
+
+    document.getElementById("total").innerHTML =
+        "$" + total.toLocaleString("es-MX", {minimumFractionDigits: 2});
+
+    document.getElementById("imagenProducto").src = imagenes[modelo];
+
+}
+
+function comprar() {
+
+    var modelo = document.getElementById("modelo").value;
+    var color = document.getElementById("color").value;
+    var tamano = document.getElementById("tamano").value;
+    var cantidad = document.getElementById("cantidad").value;
+    var total = document.getElementById("total").innerHTML;
+
+    alert(
+        "RESUMEN DE COMPRA\n\n" +
+        "Bicicleta: " + modelo + "\n" +
+        "Color: " + color + "\n" +
+        "Tamaño: " + tamano + "\n" +
+        "Cantidad: " + cantidad + "\n" +
+        "Total: " + total
+    );
+
+}
+
+var parametros = new URLSearchParams(window.location.search);
+
+var producto = parametros.get("producto");
+
+if (producto != null && precios[producto] != undefined) {
+    document.getElementById("modelo").value = producto;
+}
+
+calcular();
+
+</script>
+
+</body>
+</html>
